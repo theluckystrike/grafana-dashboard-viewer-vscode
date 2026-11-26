@@ -1,0 +1,95 @@
+{
+  "uid": "api-overview-prod",
+  "title": "API Gateway Overview",
+  "schemaVersion": 39,
+  "version": 4,
+  "refresh": "5s",
+  "tags": ["api", "sre", "prod"],
+  "time": { "from": "now-1h", "to": "now" },
+  "templating": {
+    "list": [
+      {
+        "name": "datasource",
+        "type": "datasource",
+        "query": "prometheus",
+        "multi": false,
+        "includeAll": false
+      },
+      {
+        "name": "env",
+        "type": "query",
+        "datasource": { "type": "prometheus", "uid": "prom-prod-01" },
+        "query": "label_values(http_requests_total, env)",
+        "multi": true,
+        "includeAll": true
+      }
+    ]
+  },
+  "panels": [
+    {
+      "id": 1,
+      "type": "row",
+      "title": "Traffic & Errors",
+      "collapsed": false,
+      "gridPos": { "x": 0, "y": 0, "w": 24, "h": 1 }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "HTTP Request Rate",
+      "description": "Requests per second grouped by status code.",
+      "datasource": { "type": "prometheus", "uid": "$datasource" },
+      "gridPos": { "x": 0, "y": 1, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum by (status) (rate(http_requests_total{env=\"$env\"}[5m]))"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "graph",
+      "title": "Legacy Error Rate",
+      "datasource": { "type": "prometheus", "uid": "prom-prod-01" },
+      "gridPos": { "x": 12, "y": 1, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "http_requests_total{path=~\".*\"}"
+        },
+        {
+          "refId": "B",
+          "expr": "up"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "logs",
+      "title": "Error Logs",
+      "description": "Recent 5xx gateway logs from Loki.",
+      "datasource": { "type": "loki", "uid": "$loki" },
+      "gridPos": { "x": 0, "y": 9, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "{app=\"api-gateway\", env=\"$env\"} |= \"500\" | json"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "type": "table",
+      "title": "Slow SQL Audit",
+      "datasource": { "type": "postgres", "uid": "$pg" },
+      "gridPos": { "x": 12, "y": 9, "w": 12, "h": 8 },
+      "targets": [
+        {
+          "refId": "A",
+          "rawSql": "SELECT * FROM audit_events"
+        }
+      ]
+    }
+  ]
+}

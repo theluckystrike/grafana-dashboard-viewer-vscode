@@ -1,0 +1,317 @@
+{
+  "name": "zovo-grafana-dashboard-viewer",
+  "displayName": "Grafana Dashboard JSON Viewer",
+  "description": "Inspect *.grafana.json, *.dashboard.json and dashboard.json files in VS Code: panels, PromQL/LogQL/SQL queries, variables and static lint checks, offline.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#1E1B4B",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/grafana-dashboard-viewer-vscode"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/grafana-dashboard-viewer-vscode/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/grafana-dashboard-viewer-vscode#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "grafana",
+    "dashboard",
+    "promql",
+    "logql",
+    "observability",
+    "monitoring",
+    "sre",
+    "json"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-graf.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-graf.viewer",
+        "displayName": "Grafana Dashboard JSON Viewer",
+        "selector": [
+          {
+            "filenamePattern": "*.grafana.json"
+          },
+          {
+            "filenamePattern": "*.dashboard.json"
+          },
+          {
+            "filenamePattern": "dashboard.json"
+          }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoGraf.openWith",
+        "title": "Open in Grafana Dashboard JSON Viewer",
+        "category": "Grafana Dashboard JSON Viewer",
+        "icon": "$(dashboard)"
+      },
+      {
+        "command": "zovoGraf.openSample",
+        "title": "Open the Sample Grafana Dashboard",
+        "category": "Grafana Dashboard JSON Viewer"
+      },
+      {
+        "command": "zovoGraf.openWalkthrough",
+        "title": "Get Started",
+        "category": "Grafana Dashboard JSON Viewer"
+      },
+      {
+        "command": "zovoGraf.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Grafana Dashboard JSON Viewer"
+      },
+      {
+        "command": "zovoGraf.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Grafana Dashboard JSON Viewer"
+      },
+      {
+        "command": "zovoGraf.auditDashboard",
+        "title": "Audit Grafana dashboard queries and datasources (Pro, 1 free try)",
+        "category": "Grafana Dashboard JSON Viewer"
+      },
+      {
+        "command": "zovoGraf.diffDashboards",
+        "title": "Compare two Grafana dashboard JSON files (Pro, 1 free try)",
+        "category": "Grafana Dashboard JSON Viewer"
+      },
+      {
+        "command": "zovoGraf.exportQueryBook",
+        "title": "Export dashboard query book and panel CSV (Pro, 1 free try)",
+        "category": "Grafana Dashboard JSON Viewer"
+      },
+      {
+        "command": "zovoGraf.zovoPro.auditDashboard",
+        "title": "Zovo Pro: Audit Grafana dashboard queries and datasources"
+      },
+      {
+        "command": "zovoGraf.zovoPro.diffDashboards",
+        "title": "Zovo Pro: Compare two Grafana dashboard JSON files"
+      },
+      {
+        "command": "zovoGraf.zovoPro.exportQueryBook",
+        "title": "Zovo Pro: Export dashboard query book and panel CSV"
+      },
+      {
+        "command": "zovoGraf.zovoTitle.auditDashboard",
+        "title": "Zovo Pro: Audit Grafana dashboard queries and datasources"
+      },
+      {
+        "command": "zovoGraf.zovoTitle.diffDashboards",
+        "title": "Zovo Pro: Compare two Grafana dashboard JSON files"
+      },
+      {
+        "command": "zovoGraf.zovoTitle.exportQueryBook",
+        "title": "Zovo Pro: Export dashboard query book and panel CSV"
+      },
+      {
+        "command": "zovoGraf.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGraf.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGraf.unlockWithSponsors",
+        "title": "I already paid: unlock with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGraf.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGraf.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGraf.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGraf.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoGraf.zovoTitle.auditDashboard",
+          "when": "activeCustomEditorId == 'zovo-graf.viewer' && config.zovoGraf.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoGraf.zovoTitle.diffDashboards",
+          "when": "activeCustomEditorId == 'zovo-graf.viewer' && config.zovoGraf.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoGraf.zovoTitle.exportQueryBook",
+          "when": "activeCustomEditorId == 'zovo-graf.viewer' && config.zovoGraf.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoGraf.openWith",
+          "when": "resourceFilename =~ /^(dashboard\\.json|.*\\.(grafana|dashboard)\\.json)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoGraf.zovoPro.auditDashboard",
+          "when": "resourceFilename =~ /^(dashboard\\.json|.*\\.(grafana|dashboard)\\.json)$/i && !explorerResourceIsFolder && config.zovoGraf.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoGraf.zovoPro.diffDashboards",
+          "when": "resourceFilename =~ /^(dashboard\\.json|.*\\.(grafana|dashboard)\\.json)$/i && !explorerResourceIsFolder && config.zovoGraf.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoGraf.zovoPro.exportQueryBook",
+          "when": "resourceFilename =~ /^(dashboard\\.json|.*\\.(grafana|dashboard)\\.json)$/i && !explorerResourceIsFolder && config.zovoGraf.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "zovoGraf.auditDashboard",
+          "when": "config.zovoGraf.showProTools"
+        },
+        {
+          "command": "zovoGraf.diffDashboards",
+          "when": "config.zovoGraf.showProTools"
+        },
+        {
+          "command": "zovoGraf.exportQueryBook",
+          "when": "config.zovoGraf.showProTools"
+        },
+        {
+          "command": "zovoGraf.zovoPro.auditDashboard",
+          "when": "false"
+        },
+        {
+          "command": "zovoGraf.zovoPro.diffDashboards",
+          "when": "false"
+        },
+        {
+          "command": "zovoGraf.zovoPro.exportQueryBook",
+          "when": "false"
+        },
+        {
+          "command": "zovoGraf.zovoTitle.auditDashboard",
+          "when": "false"
+        },
+        {
+          "command": "zovoGraf.zovoTitle.diffDashboards",
+          "when": "false"
+        },
+        {
+          "command": "zovoGraf.zovoTitle.exportQueryBook",
+          "when": "false"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Grafana Dashboard JSON Viewer",
+      "properties": {
+        "zovoGraf.maxFileMB": {
+          "type": "number",
+          "default": 16,
+          "minimum": 1,
+          "maximum": 64,
+          "description": "Files up to this size open in Grafana Dashboard JSON Viewer."
+        },
+        "zovoGraf.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Panels, queries and template variables shown on one page."
+        },
+        "zovoGraf.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (dashboard audit, semantic diff and query book export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoGraf.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Grafana dashboard files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoGraf.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.grafview.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoGraf.start",
+        "title": "Get started with Grafana Dashboard JSON Viewer",
+        "description": "Inspect *.grafana.json, *.dashboard.json and dashboard.json files in VS Code: panels, queries, datasources, template variables and static lint findings, offline.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Grafana dashboard JSON file",
+            "description": "Click any *.grafana.json, *.dashboard.json or dashboard.json file in the Explorer, or run Open in Grafana Dashboard JSON Viewer.\n[Open the sample Grafana dashboard](command:zovoGraf.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A Grafana dashboard JSON open in the viewer showing panels, PromQL/LogQL/SQL queries, variables and static lint findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoGraf.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
